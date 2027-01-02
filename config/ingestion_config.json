@@ -1,0 +1,67 @@
+{
+  "catalog": "datamind_ai",
+  "source_path": "/Volumes/datamind_ai/landing/raw_files/",
+  "target_schema": "bronze",
+  "datasets": [
+    {
+      "name": "customers",
+      "file": "customers.csv",
+      "format": "csv",
+      "primary_key": "customer_id",
+      "load_type": "full"
+    },
+    {
+      "name": "products",
+      "file": "products.csv",
+      "format": "csv",
+      "primary_key": "product_id",
+      "load_type": "full"
+    },
+    {
+      "name": "transactions",
+      "file": "transactions.csv",
+      "format": "csv",
+      "primary_key": "transaction_id",
+      "load_type": "incremental",
+      "watermark_column": "updated_at"
+    },
+    {
+      "name": "campaigns",
+      "file": "campaigns.csv",
+      "format": "csv",
+      "primary_key": "campaign_id",
+      "load_type": "full"
+    },
+    {
+      "name": "campaign_responses",
+      "file": "campaign_responses.csv",
+      "format": "csv",
+      "primary_key": "response_id",
+      "load_type": "incremental",
+      "watermark_column": "response_date"
+    },
+    {
+      "name": "feedback",
+      "file": "feedback.jsonl",
+      "format": "json",
+      "primary_key": "feedback_id",
+      "load_type": "incremental",
+      "watermark_column": "feedback_date"
+    },
+    {
+      "name": "customer_activity",
+      "file": "customer_activity.jsonl",
+      "format": "json",
+      "primary_key": "activity_id",
+      "load_type": "incremental",
+      "watermark_column": "activity_date"
+    },
+    {
+      "name": "business_documents",
+      "file": "business_documents.jsonl",
+      "format": "json",
+      "primary_key": "document_id",
+      "load_type": "full"
+    }
+  ]
+}
